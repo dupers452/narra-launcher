@@ -301,3 +301,67 @@
   setMode(register || !isCabinet() ? 'signup' : 'login');
   initAuth();
 })();
+
+// Paint only the area around the pointer. The resting dots are a CSS pattern.
+(() => {
+  const canvas = document.getElementById('dot-wave');
+  const ctx = canvas?.getContext('2d');
+  if (!ctx) return;
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const scale = Math.min(window.devicePixelRatio || 1, 2);
+  const size = 504;
+  canvas.width = canvas.height = Math.round(size * scale);
+  ctx.scale(canvas.width / size, canvas.height / size);
+  let x = 0, y = 0, targetX = 0, targetY = 0;
+  let strength = 0, active = false, frame = 0, last = 0;
+
+  function draw(time) {
+    frame = 0;
+    const dt = Math.min(64, time - last || 16);
+    last = time;
+    const follow = 1 - Math.exp(-dt / 45);
+    x += (targetX - x) * follow;
+    y += (targetY - y) * follow;
+    strength += (Number(active) - strength) * (1 - Math.exp(-dt / 90));
+    ctx.clearRect(0, 0, size, size);
+    if (!active && strength < 0.005) { strength = 0; return; }
+
+    // Align the moving canvas with the staggered 42 × 84 px background tile.
+    const left = Math.round(x / 42) * 42 - size / 2;
+    const top = Math.round(y / 84) * 84 - size / 2;
+    canvas.style.transform = `translate(${left}px, ${top}px)`;
+    for (let row = 0; row < 12; row++) {
+      const cy = row * 42 + 15;
+      for (let cx = row % 2 ? 8 : 29; cx < size; cx += 42) {
+        const distance = Math.hypot(left + cx - x, top + cy - y);
+        if (distance >= 195) continue;
+        const t = 1 - distance / 195;
+        const wave = strength * t * t * (3 - 2 * t);
+        ctx.fillStyle = `rgb(${21 + 10 * wave}, ${25 + 39 * wave}, ${26 + 28 * wave})`;
+        ctx.beginPath();
+        ctx.arc(cx, cy, 2.6 + 13.4 * wave, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+    if (!active || strength < 0.998 || Math.hypot(targetX - x, targetY - y) > 0.1) schedule();
+  }
+  function schedule() {
+    if (!frame) frame = requestAnimationFrame(draw);
+  }
+  function fade() {
+    if (!active) return;
+    active = false;
+    schedule();
+  }
+  window.addEventListener('pointermove', event => {
+    if (reduced.matches || event.pointerType === 'touch') return;
+    targetX = event.clientX;
+    targetY = event.clientY;
+    if (!strength) { x = targetX; y = targetY; }
+    active = true;
+    schedule();
+  }, { passive: true });
+  document.documentElement.addEventListener('pointerleave', fade);
+  window.addEventListener('blur', fade);
+  reduced.addEventListener('change', fade);
+})();

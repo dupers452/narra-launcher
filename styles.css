@@ -29,3 +29,18 @@ body:not(.account-page) #register:has(#account-panel:not([hidden])) { display: n
   .account-copy h2 { font-size: 34px; }
 }
 @media(max-width:390px) { .header nav a[href$="#download"] { display: none; } }
+body { isolation: isolate; background: #050707; }
+.dot-field {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 29px 15px, #15191a 2.3px, transparent 3px) 0 0 / 42px 84px,
+    radial-gradient(circle at 8px 57px, #15191a 2.3px, transparent 3px) 0 0 / 42px 84px,
+    linear-gradient(#11201d55 1px, transparent 1px) 0 0 / 56px 56px,
+    linear-gradient(90deg, #11201d55 1px, transparent 1px) 0 0 / 56px 56px;
+}
+#dot-wave { display: block; width: 504px; height: 504px; }
+@media (prefers-reduced-motion: reduce) { #dot-wave { display: none; } }
