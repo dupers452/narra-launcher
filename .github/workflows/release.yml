@@ -13,22 +13,24 @@ jobs:
     runs-on: ${{ matrix.os }}
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
         with:
           persist-credentials: false
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v6
         with:
           node-version: 22
       - name: Prepare application
         run: |
           npm ci --ignore-scripts --no-audit --no-fund
-          node -e "require('@electron/asar').extractAll('app.asar','desktop')"
+          node -e "require('@electron/asar').extractAll('app.asar','.');require('fs').unlinkSync('app.asar')"
       - name: Package
-        working-directory: desktop
-        run: npx --no-install electron-builder --x64 --publish never
+        shell: bash
+        run: |
+          set -o pipefail
+          npx --no-install electron-builder --x64 --publish never 2>&1 | tee build.log || { tail -c 2500 build.log | tr '\n' ' ' | sed 's/^/::error::/'; exit 1; }
       - name: Check Linux packages
         if: runner.os == 'Linux'
-        working-directory: desktop/release
+        working-directory: release
         run: |
           set -eu
           mv ./*.AppImage Narra-Linux-0.6.0-x64.AppImage
@@ -48,9 +50,9 @@ jobs:
           name: packages-${{ runner.os }}
           if-no-files-found: error
           path: |
-            desktop/release/*.AppImage
-            desktop/release/*.deb
-            desktop/release/Narra-Setup-*.exe
+            release/*.AppImage
+            release/*.deb
+            release/Narra-Setup-*.exe
   publish:
     needs: build
     runs-on: ubuntu-latest
