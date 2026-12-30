@@ -5,12 +5,20 @@
   let token = '';
   let mode = 'signup';
   let busy = false;
+  const intro = document.querySelector('.account-copy p');
+  const guestIntro = intro.textContent;
+  const accountLink = document.querySelector('nav a[href="#register"]');
+  let accountId = '';
   const message = (text, error = false) => {
     $('auth-message').textContent = text;
     $('auth-message').classList.toggle('error', error);
   };
   const errorText = error => {
     const code = error && error.code;
+    if (code === 'avatar_format') return 'Выбери исправное изображение PNG, JPG или WebP до 5 МБ.';
+    if (code === 'same_password') return 'Новый пароль должен отличаться от текущего.';
+    if (code === 'current_password_invalid' || code === 'invalid_credentials' && accountId) return 'Проверь текущий пароль.';
+    if (error.status === 401 || code === 'session_not_found') return 'Сессия истекла. Войди заново или запроси новую ссылку для восстановления.';
     if (code === 'invalid_credentials') return 'Неверная почта или пароль.';
     if (code === 'email_not_confirmed') return 'Подтверди почту по ссылке из письма.';
     if (code === 'user_already_exists' || code === 'email_exists') return 'Почта уже зарегистрирована. Попробуй войти или восстановить пароль.';
@@ -52,15 +60,88 @@
     $('auth-submit').textContent = mode === 'signup' ? 'Создать аккаунт' : 'Войти';
     message('');
   }
+  function passwordForm(open, recovery = false) {
+    $('recovery-form').reset();
+    $('recovery-form').hidden = !open;
+    $('current-field').hidden = recovery;
+    $('current-password').disabled = recovery;
+    $('change-password').textContent = open ? 'Отмена' : 'Сменить пароль';
+    $('change-password').setAttribute('aria-expanded', String(open));
+  }
+  function renderAvatar(src) {
+    const valid = typeof src === 'string' && src.length <= 1800 && /^data:image\/(webp|jpeg);base64,[A-Za-z0-9+/]+=*$/.test(src);
+    if (valid) $('avatar').src = src;
+    else $('avatar').removeAttribute('src');
+    $('avatar').hidden = !valid;
+    $('initial').hidden = valid;
+    $('remove-avatar').hidden = !valid;
+    $('choose-avatar').textContent = valid ? 'Заменить аватар' : 'Загрузить аватар';
+  }
+  async function thumbnail(file) {
+    const invalid = Object.assign(new Error(), { code: 'avatar_format' });
+    if (!/^image\/(jpeg|png|webp)$/.test(file.type) || file.size > 5 * 1024 * 1024) throw invalid;
+    const bitmap = await createImageBitmap(file).catch(() => { throw invalid; });
+    try {
+      const side = Math.min(bitmap.width, bitmap.height);
+      const canvas = document.createElement('canvas');
+      const ctx = canvas.getContext('2d');
+      // Supabase includes user metadata in access tokens. Keep the preview small.
+      for (const size of [72, 48, 32]) {
+        canvas.width = canvas.height = size;
+        ctx.fillStyle = '#242424';
+        ctx.fillRect(0, 0, size, size);
+        ctx.drawImage(bitmap, (bitmap.width-side)/2, (bitmap.height-side)/2, side, side, 0, 0, size, size);
+        for (const quality of [0.82, 0.55, 0.3]) {
+          let src = canvas.toDataURL('image/webp', quality);
+          if (!src.startsWith('data:image/webp;')) src = canvas.toDataURL('image/jpeg', quality);
+          if (src.length <= 1800) return src;
+        }
+      }
+      throw invalid;
+    } finally { bitmap.close(); }
+  }
+  function lockProfile(value) {
+    busy = value;
+    for (const id of ['avatar-fields', 'change-password', 'password-fields', 'signout']) $(id).disabled = value;
+  }
+  async function saveAvatar(file) {
+    if (busy || !token || !accountId) return;
+    lockProfile(true);
+    message('Сохраняем профиль…');
+    try {
+      const avatar = file ? await thumbnail(file) : null;
+      const user = await request('user', { data: { narra_avatar: avatar } }, token);
+      renderAvatar(user.user_metadata?.narra_avatar);
+      message(file ? 'Аватар обновлён.' : 'Аватар удалён.');
+    } catch (error) { message(errorText(error), true); }
+    finally { lockProfile(false); }
+  }
+  $('choose-avatar').onclick = () => $('avatar-file').click();
+  $('avatar-file').onchange = event => {
+    const file = event.target.files[0];
+    event.target.value = '';
+    if (file) saveAvatar(file);
+  };
+  $('remove-avatar').onclick = () => saveAvatar(null);
+  $('change-password').onclick = () => {
+    passwordForm($('recovery-form').hidden);
+    message('');
+    if (!$('recovery-form').hidden) $('current-password').focus();
+  };
   function showAccount(user) {
+    accountId = user.id;
+    intro.textContent = 'Здесь можно обновить аватар и пароль Narra. Для входа в лаунчер используй ту же почту и пароль.';
+    accountLink.textContent = 'Кабинет';
     $('auth-form').hidden = true;
-    $('recovery-form').hidden = true;
+    passwordForm(false);
     document.querySelector('.auth-tabs').hidden = true;
     $('account-panel').hidden = false;
     $('account-name').textContent = user.user_metadata && user.user_metadata.nickname || 'Игрок Narra';
     $('account-email').textContent = user.email || '';
+    $('initial').textContent = Array.from($('account-name').textContent)[0].toUpperCase();
+    renderAvatar(user.user_metadata?.narra_avatar);
     $('password').value = '';
-    $('service-status').textContent = 'Аккаунт Narra подключён. Игровой аккаунт выбирается отдельно в лаунчере.';
+    $('service-status').hidden = true;
   }
   for (const tab of document.querySelectorAll('[data-auth-tab]')) tab.addEventListener('click', () => { if (!busy) setMode(tab.dataset.authTab); });
   $('auth-form').addEventListener('submit', async event => {
@@ -99,23 +180,38 @@
   $('recovery-form').addEventListener('submit', async event => {
     event.preventDefault();
     if (busy || !token || !config) return;
-    busy = true;
-    const button = $('recovery-form').querySelector('button'); button.disabled = true;
+    const password = $('new-password').value;
+    const current = $('current-password').value;
+    if (password !== $('confirm-password').value) return message('Новые пароли не совпадают.', true);
+    if (current === password) return message('Новый пароль должен отличаться от текущего.', true);
+    lockProfile(true);
+    message('Обновляем пароль…');
     try {
-      const user = await request('user', { password: $('new-password').value }, token);
-      $('new-password').value = '';
+      const update = { password };
+      if (accountId) {
+        const session = await request('token?grant_type=password', { email: $('account-email').textContent, password: current });
+        if (!session.access_token || session.user?.id !== accountId) throw new Error('Invalid session');
+        token = session.access_token;
+        update.current_password = current;
+      }
+      const user = await request('user', update, token);
       showAccount(user);
       message('Пароль обновлён. Используй его для входа в лаунчер.');
     } catch (error) { message(errorText(error), true); }
-    finally { busy = false; button.disabled = false; }
+    finally { lockProfile(false); }
   });
   $('signout').addEventListener('click', async () => {
     if (busy) return;
-    busy = true; $('signout').disabled = true;
+    lockProfile(true);
     try { if (token) await request('logout?scope=local', {}, token); }
     catch { /* Local memory session is cleared even if the server is offline. */ }
     finally {
-      token = ''; busy = false; $('signout').disabled = false;
+      token = ''; accountId = ''; lockProfile(false);
+      intro.textContent = guestIntro;
+      accountLink.textContent = 'Аккаунт';
+      $('service-status').hidden = false;
+      $('initial').textContent = ''; renderAvatar(null);
+      $('auth-form').reset(); passwordForm(false);
       $('account-name').textContent = ''; $('account-email').textContent = '';
       $('account-panel').hidden = true; $('auth-form').hidden = false;
       document.querySelector('.auth-tabs').hidden = false;
@@ -140,17 +236,19 @@
       $('service-status').textContent = 'Регистрация с подтверждением почты. После регистрации проверь письмо.';
       if (callbackError) { message('Ссылка недействительна или истекла. Попробуй войти или запроси восстановление пароля.', true); return; }
       if (callbackToken) {
+        $('auth-fields').disabled = true;
         let user;
         try { user = await request('user', undefined, callbackToken); }
         catch {
           message('Не удалось проверить ссылку. Запроси новое письмо или попробуй войти.', true);
           $('register').scrollIntoView();
           return;
-        }
+        } finally { $('auth-fields').disabled = false; }
         token = callbackToken;
         if (type === 'recovery') {
           $('auth-form').hidden = true; document.querySelector('.auth-tabs').hidden = true;
-          $('recovery-form').hidden = false;
+          $('service-status').textContent = 'Восстановление пароля Narra';
+          passwordForm(true, true);
           message('Задай новый пароль.');
         } else { showAccount(user); message('Почта подтверждена. Добро пожаловать в Narra!'); }
         $('register').scrollIntoView({ block: 'start' });

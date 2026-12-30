@@ -9,9 +9,9 @@
   <meta name="referrer" content="no-referrer">
   <title>Narra — Minecraft Java Launcher</title>
   <link rel="icon" href="narra.ico" type="image/x-icon">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=profile1">
   <link rel="stylesheet" href="downloads.css">
-  <script src="app.js" defer></script>
+  <script src="app.js?v=profile1" defer></script>
 </head>
 <body>
   <header class="header wrap">
@@ -54,8 +54,27 @@
             <button type="button" class="text-link reset-link" id="forgot-password">Забыли пароль?</button>
           </fieldset>
         </form>
-        <div id="account-panel" hidden><p class="eyebrow">ВЫ ВОШЛИ</p><h3 id="account-name"></h3><p id="account-email"></p><p>Теперь можно войти с этой же почтой и паролем в разделе «Аккаунт Narra» в настройках лаунчера.</p><button class="button secondary" id="signout" type="button">Выйти</button></div>
-        <form id="recovery-form" hidden><label>Новый пароль<input id="new-password" type="password" minlength="12" maxlength="128" autocomplete="new-password" required></label><button class="button primary full" type="submit">Сохранить пароль</button></form>
+        <div id="account-panel" hidden>
+          <div class="profile-bar"><h2>Личный кабинет</h2><button class="text-link" id="signout" type="button">Выйти</button></div>
+          <div class="identity">
+            <div class="avatar"><span id="initial" aria-hidden="true"></span><img id="avatar" alt="Аватар профиля" hidden></div>
+            <div><h3 id="account-name"></h3><p id="account-email"></p></div>
+          </div>
+          <fieldset id="avatar-fields">
+            <input type="file" accept="image/jpeg,image/png,image/webp" id="avatar-file" hidden>
+            <div class="profile-actions"><button class="button secondary" id="choose-avatar" type="button">Загрузить аватар</button><button class="text-link" id="remove-avatar" type="button" hidden>Удалить</button></div>
+            <p class="profile-note">PNG, JPG или WebP до 5 МБ. Сохраним квадратную миниатюру в профиле Supabase.</p>
+          </fieldset>
+          <button type="button" id="change-password" class="button secondary full" aria-controls="recovery-form" aria-expanded="false">Сменить пароль</button>
+        </div>
+        <form id="recovery-form" hidden>
+          <fieldset id="password-fields">
+            <label id="current-field">Текущий пароль<input type="password" id="current-password" autocomplete="current-password" required></label>
+            <label>Новый пароль<input id="new-password" type="password" minlength="12" maxlength="128" autocomplete="new-password" placeholder="Не менее 12 символов" required></label>
+            <label>Повтори новый пароль<input id="confirm-password" type="password" minlength="12" maxlength="128" autocomplete="new-password" required></label>
+            <button class="button primary full" type="submit">Сохранить пароль</button>
+          </fieldset>
+        </form>
         <p id="auth-message" class="auth-message" role="status" aria-live="polite"></p>
         <p class="privacy">Пароли обрабатывает Supabase Auth по HTTPS. Не используй пароль от Microsoft или Ely.by. <a href="#privacy">Подробнее</a></p>
       </div>
