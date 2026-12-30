@@ -14,3 +14,14 @@
 #recovery-form { margin-top: 20px; }
 #account-panel .text-link { font-size: 12px; color: #bbb; }
 #account-panel .text-link:hover { color: white; }
+.account-section { min-height: calc(100svh - 230px); padding-block: 60px; max-width: 1020px; gap: clamp(30px, 6vw, 90px); }
+.account-copy h1 { font-size: clamp(40px, 5vw, 64px); letter-spacing: -.055em; margin-bottom: 0; }
+.account-copy .text-link { display: inline-block; margin-top: 16px; }
+.account-card .privacy { color: #999; font-size: 11px; }
+@media(max-width:700px) {
+  .account-section { padding-block: 36px; max-width: 500px; align-content: center; }
+  .account-copy .eyebrow, .account-copy .text-link { display: none; }
+  .account-copy>p:not(.eyebrow) { margin: 12px 0 0; }
+  .account-copy h1 { font-size: 34px; }
+}
+@media(max-width:390px) { .header nav a[href$="#download"] { display: none; } }

@@ -1,13 +1,33 @@
 'use strict';
 (() => {
   const $ = id => document.getElementById(id);
+  const params = new URLSearchParams(location.hash.slice(1));
+  const callback = ['access_token', 'refresh_token', 'error'].some(key => params.has(key));
+  const register = location.hash === '#register';
+  if (!callback && !register && !new URLSearchParams(location.search).has('account')) {
+    const handleHash = () => {
+      if (location.hash === '#register') location.replace('?account#register');
+      if (location.hash === '#privacy') $('privacy').open = true;
+    };
+    handleHash();
+    window.addEventListener('hashchange', handleHash);
+    return;
+  }
+  if (callback || register) history.replaceState(null, '', '?account');
+  document.title = 'Личный кабинет — Narra';
+  document.querySelector('main').replaceChildren($('account-page').content);
+  document.querySelectorAll('.brand').forEach(link => link.href = './');
+  document.querySelector('nav a[href="#download"]').href = './#download';
+  const homeLink = document.querySelector('nav a[href="?account"]');
+  homeLink.href = './';
+  homeLink.textContent = 'Главная';
+  homeLink.parentNode.prepend(homeLink);
   let config = null;
   let token = '';
   let mode = 'signup';
   let busy = false;
   const intro = document.querySelector('.account-copy p');
   const guestIntro = intro.textContent;
-  const accountLink = document.querySelector('nav a[href="#register"]');
   let accountId = '';
   const message = (text, error = false) => {
     $('auth-message').textContent = text;
@@ -46,6 +66,10 @@
   }
   function setMode(next) {
     mode = next;
+    intro.textContent = mode === 'signup' ? 'Создай аккаунт Narra для входа на сайт и в лаунчер.' : guestIntro;
+    $('forgot-password').hidden = mode === 'signup';
+    $('password').placeholder = mode === 'signup' ? 'Не менее 12 символов' : 'Пароль Narra';
+    if (config) $('service-status').hidden = mode === 'login';
     for (const tab of document.querySelectorAll('[data-auth-tab]')) {
       const active = tab.dataset.authTab === mode;
       tab.classList.toggle('active', active);
@@ -131,7 +155,6 @@
   function showAccount(user) {
     accountId = user.id;
     intro.textContent = 'Здесь можно обновить аватар и пароль Narra. Для входа в лаунчер используй ту же почту и пароль.';
-    accountLink.textContent = 'Кабинет';
     $('auth-form').hidden = true;
     passwordForm(false);
     document.querySelector('.auth-tabs').hidden = true;
@@ -208,7 +231,6 @@
     finally {
       token = ''; accountId = ''; lockProfile(false);
       intro.textContent = guestIntro;
-      accountLink.textContent = 'Аккаунт';
       $('service-status').hidden = false;
       $('initial').textContent = ''; renderAvatar(null);
       $('auth-form').reset(); passwordForm(false);
@@ -220,18 +242,16 @@
     }
   });
   async function initAuth() {
-    // Remove callback tokens immediately, before any network request.
-    const params = new URLSearchParams(location.hash.slice(1));
     const callbackToken = params.get('access_token');
     const type = params.get('type');
     const callbackError = params.get('error');
-    if (callbackToken || callbackError || params.has('refresh_token')) history.replaceState(null, '', `${location.pathname}${location.search}#register`);
     try {
       const response = await fetch('auth-config.json', { cache: 'no-store', signal: AbortSignal.timeout(10000) });
       if (!response.ok) throw new Error('Configuration unavailable');
       const value = await response.json();
       if (!/^https:\/\/[a-z0-9-]+\.supabase\.co$/.test(value.supabaseUrl) || typeof value.publishableKey !== 'string' || !value.publishableKey.startsWith('sb_publishable_')) throw new Error('Configuration pending');
       config = value;
+      $('service-status').hidden = mode === 'login';
       $('auth-fields').disabled = false;
       $('service-status').textContent = 'Регистрация с подтверждением почты. После регистрации проверь письмо.';
       if (callbackError) { message('Ссылка недействительна или истекла. Попробуй войти или запроси восстановление пароля.', true); return; }
@@ -247,7 +267,7 @@
         token = callbackToken;
         if (type === 'recovery') {
           $('auth-form').hidden = true; document.querySelector('.auth-tabs').hidden = true;
-          $('service-status').textContent = 'Восстановление пароля Narra';
+          intro.textContent = 'Восстановление пароля Narra';
           passwordForm(true, true);
           message('Задай новый пароль.');
         } else { showAccount(user); message('Почта подтверждена. Добро пожаловать в Narra!'); }
@@ -259,5 +279,6 @@
       $('service-status').textContent = 'Регистрация ещё не запущена: владелец подключает сервис аккаунтов. Почта и пароль сейчас никуда не отправляются.';
     }
   }
+  setMode(register ? 'signup' : 'login');
   initAuth();
 })();
