@@ -8,45 +8,34 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self' https://api.github.com https://*.supabase.co; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
   <meta name="referrer" content="no-referrer">
   <title>Narra — Minecraft Java Launcher</title>
-  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <link rel="icon" href="narra.ico" type="image/x-icon">
   <link rel="stylesheet" href="styles.css">
   <script src="app.js" defer></script>
 </head>
 <body>
   <header class="header wrap">
-    <a class="brand" href="#home" aria-label="Narra — главная"><img src="mark.svg" width="34" height="34" alt=""><span>Narra<span class="brand-dot">.</span></span></a>
-    <nav aria-label="Навигация"><a href="#features">Возможности</a><a href="#download">Скачать</a><a href="#register">Аккаунт</a><a href="https://github.com/dupers452/narra-launcher" target="_blank" rel="noopener noreferrer" class="github-link">GitHub ↗</a></nav>
+    <a class="brand" href="#home" aria-label="Narra — главная"><img src="narra.ico" width="34" height="34" alt=""><span>Narra<span class="brand-dot">.</span></span></a>
+    <nav aria-label="Навигация"><a href="#download">Скачать</a><a href="#register">Аккаунт</a><a href="https://github.com/dupers452/narra-launcher" target="_blank" rel="noopener noreferrer" class="github-link">GitHub ↗</a></nav>
   </header>
 
   <main>
     <section class="hero wrap" id="home">
       <div class="hero-copy">
         <h1 class="eyebrow"><span class="live-dot"></span> MINECRAFT JAVA LAUNCHER</h1>
-        <div class="hero-actions"><a class="button primary" href="#download">Скачать для Windows <span aria-hidden="true">↓</span></a><a class="text-link" href="#features">Что внутри <span aria-hidden="true">↗</span></a></div>
+        <div class="hero-actions" id="download"><a id="download-link" class="button primary" href="https://github.com/dupers452/narra-launcher/releases">Релизы на GitHub ↗</a></div>
         <div class="hero-meta"><span>Windows 10 / 11</span><span>x64</span><span>Бесплатно</span></div>
       </div>
       <div class="preview" role="img" aria-label="Интерфейс Narra: выбор аккаунта, версии и кнопка Играть">
         <div class="window-bar"><span class="mini-brand">Narra.</span><span class="window-controls" aria-hidden="true">— &nbsp; □ &nbsp; ×</span></div>
-        <div class="preview-body"><div class="preview-sidebar"><b>N.</b><span class="selected">⌂ <span>Главная</span></span><span>▤ <span>Версии</span></span><span>▧ <span>Моды</span></span><span>⚙ <span>Настройки</span></span><small>NARRA LAUNCHER</small></div><div class="preview-main"><span class="preview-caption">ГОТОВ К ПРИКЛЮЧЕНИЯМ?</span><div class="mock-field">Player <span>⌄</span></div><div class="mock-field">Minecraft · Fabric <span>⌄</span></div><div class="mock-option">□ &nbsp;Отложенный запуск</div><div class="mock-option">□ &nbsp;Обновить клиент</div><div class="mock-buttons"><span>Играть</span><span>↻</span></div></div></div>
+        <div class="preview-body"><div class="preview-sidebar"><b><img src="narra.ico" width="28" height="28" alt=""></b><span class="selected">⌂ <span>Главная</span></span><span>▤ <span>Версии</span></span><span>▧ <span>Моды</span></span><span>⚙ <span>Настройки</span></span><small>NARRA LAUNCHER</small></div><div class="preview-main"><span class="preview-caption">ГОТОВ К ПРИКЛЮЧЕНИЯМ?</span><div class="mock-field">Player <span>⌄</span></div><div class="mock-field">Minecraft · Fabric <span>⌄</span></div><div class="mock-option">□ &nbsp;Отложенный запуск</div><div class="mock-option">□ &nbsp;Обновить клиент</div><div class="mock-buttons"><span>Играть</span><span>↻</span></div></div></div>
         <div class="preview-footer"><span>Создан, чтобы играть.</span><span>● Всё на месте</span></div>
       </div>
     </section>
 
     <div class="compatibility wrap"><span>ЗНАКОМЫЕ ИНСТРУМЕНТЫ. ОДНО ОКНО.</span><div><b>Minecraft</b><b>Fabric</b><b>Forge</b><b>Modrinth</b><b>Ely.by</b></div></div>
 
-    <section class="section wrap" id="features">
-      <div class="section-heading"><div><p class="eyebrow">НИЧЕГО ЛИШНЕГО</p><h2>Всё для следующего мира.</h2></div><p>Простой снаружи.<br>Всё необходимое внутри.</p></div>
-      <div class="feature-grid">
-        <article class="feature"><span class="feature-number">01 / ВЕРСИИ</span><div class="feature-symbol">▤</div><h3>Твоя версия игры</h3><p>Устанавливай и выбирай версии Minecraft. Vanilla, Fabric и Forge — без ручной сборки папок.</p></article>
-        <article class="feature"><span class="feature-number">02 / МОДЫ</span><div class="feature-symbol">⊞</div><h3>Каталог под рукой</h3><p>Ищи моды в Modrinth, переключай страницы, выбирай загрузчик и устанавливай зависимости.</p></article>
-        <article class="feature"><span class="feature-number">03 / АККАУНТЫ</span><div class="feature-symbol">◎</div><h3>Играй по-своему</h3><p>Microsoft, Ely.by со скинами или офлайн-профиль. Аккаунт Narra для сайта — отдельно от игрового.</p></article>
-      </div>
-    </section>
-
-    <section class="section wrap" id="download"><div class="download-card"><div><p class="eyebrow">СЛЕДУЮЩАЯ ОСТАНОВКА — ТВОЙ МИР</p><h2>Начнём?</h2><p>Установи Narra и выбери, во что играть.</p><small id="release-status" aria-live="polite">Проверяем доступную версию…</small></div><div class="download-actions"><a id="download-link" class="button primary" href="https://github.com/dupers452/narra-launcher/releases">Релизы на GitHub ↗</a><span>Windows 10 / 11 · 64-bit</span></div></div></section>
-
     <section class="section wrap account-section" id="register">
-      <div class="account-copy"><p class="eyebrow">ТВОЙ АККАУНТ NARRA</p><h2>Один аккаунт.<br><span class="muted">Твой Narra.</span></h2><p>Зарегистрируйся здесь и войди в аккаунт Narra в настройках лаунчера.</p><p class="small-note">Аккаунт Narra не заменяет Microsoft или Ely.by, не предоставляет лицензию Minecraft и не меняет игровой профиль.</p><a class="text-link" href="#download">Перейти к скачиванию ↗</a></div>
+      <div class="account-copy"><p>Зарегистрируйся здесь и войди в аккаунт Narra в настройках лаунчера.</p><p class="small-note">Аккаунт Narra не заменяет Microsoft или Ely.by, не предоставляет лицензию Minecraft и не меняет игровой профиль.</p><a class="text-link" href="#download">Перейти к скачиванию ↗</a></div>
       <div class="account-card">
         <div class="auth-tabs" role="group" aria-label="Действие с аккаунтом"><button type="button" class="active" data-auth-tab="signup" aria-pressed="true">Регистрация</button><button type="button" data-auth-tab="login" aria-pressed="false">Вход</button></div>
         <p id="service-status" class="notice" role="status">Проверяем сервис регистрации…</p>
@@ -66,8 +55,8 @@
       </div>
     </section>
 
-    <section class="section wrap faq-section" id="faq"><p class="eyebrow">КОРОТКО О ГЛАВНОМ</p><h2>Есть вопрос?</h2><details><summary>Нужна ли лицензия Minecraft?</summary><p>Для официальных серверов и лицензионной игры нужна собственная лицензия Minecraft Java Edition и вход Microsoft. Регистрация Narra её не предоставляет.</p></details><details><summary>Как работают скины?</summary><p>В лаунчере есть вход Ely.by и предпросмотр скина. Выбор и загрузка доступны на Ely.by. Другим игрокам нужна поддержка Ely.by на клиенте или сервере.</p></details><details><summary>Зачем аккаунт Narra?</summary><p>Это аккаунт сайта и лаунчера. Он не заменяет игровой вход. Облачная синхронизация, собственные игровые серверы авторизации и облачное хранение миров пока не реализованы.</p></details><details id="privacy"><summary>Что происходит с моими данными?</summary><p>При регистрации электронная почта, никнейм и данные авторизации передаются в Supabase Auth. Не указывай личные данные в никнейме. Сайт не отправляет пароли в GitHub и не использует рекламную аналитику. Сессия сайта хранится только в памяти текущей страницы. Для удаления аккаунта пока требуется обращение к владельцу проекта через GitHub.</p></details></section>
+    <section class="section wrap faq-section" id="faq"><p class="eyebrow">КОРОТКО О ГЛАВНОМ</p><h2>Есть вопрос?</h2><details><summary>Нужна ли лицензия Minecraft?</summary><p>Для официальных серверов и лицензионной игры нужна собственная лицензия Minecraft Java Edition и вход Microsoft. Регистрация Narra её не предоставляет, но лаунчер поддерживает аккаунты Ely.by и офлайн-аккаунты.</p></details><details><summary>Как работают скины?</summary><p>В лаунчере есть вход Ely.by и предпросмотр скина. Выбор и загрузка доступны на Ely.by. Другим игрокам нужна поддержка Ely.by на клиенте или сервере.</p></details><details><summary>Зачем аккаунт Narra?</summary><p>Это аккаунт сайта и лаунчера. Он не заменяет игровой вход. Облачная синхронизация, собственные игровые серверы авторизации и облачное хранение миров пока не реализованы.</p></details><details id="privacy"><summary>Что происходит с моими данными?</summary><p>При регистрации электронная почта, никнейм и данные авторизации передаются в Supabase Auth. Не указывай личные данные в никнейме. Сайт не отправляет пароли в GitHub и не использует рекламную аналитику. Сессия сайта хранится только в памяти текущей страницы. Для удаления аккаунта пока требуется обращение к владельцу проекта через GitHub.</p></details></section>
   </main>
-  <footer class="footer wrap"><a class="brand" href="#home">Narra.</a><p>Не является официальным продуктом Minecraft.<br>Не одобрен Mojang или Microsoft и не связан с ними.</p><a href="https://github.com/dupers452/narra-launcher" target="_blank" rel="noopener noreferrer">GitHub ↗</a></footer>
+  <footer class="footer wrap"><a class="brand" href="#home"><img src="narra.ico" width="30" height="30" alt="">Narra.</a><p>Не является официальным продуктом Minecraft.<br>Не одобрен Mojang или Microsoft и не связан с ними.</p><a href="https://github.com/dupers452/narra-launcher" target="_blank" rel="noopener noreferrer">GitHub ↗</a></footer>
 </body>
 </html>

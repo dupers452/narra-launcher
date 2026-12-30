@@ -169,9 +169,8 @@
       const asset = (release.assets || []).find(a => /^Narra-Setup-[\d.]+\.exe$/.test(a.name) && a.browser_download_url.startsWith('https://github.com/dupers452/narra-launcher/releases/download/'));
       if (!asset) throw new Error('No installer');
       $('download-link').href = asset.browser_download_url;
-      $('download-link').textContent = 'Скачать Narra ↓';
-      $('release-status').textContent = `${release.tag_name} · ${(asset.size / 1024 / 1024).toFixed(0)} МБ · Установщик Windows`;
-    } catch { $('release-status').textContent = 'Установщик ещё не опубликован в релизах. Следи за обновлениями на GitHub.'; }
+      $('download-link').textContent = 'Скачать для Windows ↓';
+    } catch { /* Keep the GitHub releases link. */ }
   }
   initAuth(); initDownload();
 })();
