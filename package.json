@@ -11,6 +11,7 @@
     "pack": "electron-builder --dir",
     "dist": "electron-builder --win",
     "dist:win": "electron-builder --win",
+    "dist:portable": "electron-builder --win zip --x64 --publish never -c.extraMetadata.narraPortable=yes -c.win.artifactName=Narra-Portable-${version}-x64.zip -c.directories.output=release/portable",
     "dist:linux": "electron-builder --linux"
   },
   "devDependencies": {
