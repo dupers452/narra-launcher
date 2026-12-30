@@ -9,9 +9,9 @@
   <meta name="referrer" content="no-referrer">
   <title>Narra — Minecraft Java Launcher</title>
   <link rel="icon" href="narra.ico" type="image/x-icon">
-  <link rel="stylesheet" href="styles.css?v=account2">
+  <link rel="stylesheet" href="styles.css?v=account3">
   <link rel="stylesheet" href="downloads.css">
-  <script src="app.js?v=account2" defer></script>
+  <script src="app.js?v=account3" defer></script>
 </head>
 <body>
   <header class="header wrap">
@@ -40,9 +40,8 @@
 
     <div class="compatibility wrap"><span>ЗНАКОМЫЕ ИНСТРУМЕНТЫ. ОДНО ОКНО.</span><div><b>Minecraft</b><b>Fabric</b><b>Forge</b><b>Modrinth</b><b>Ely.by</b></div></div>
 
-    <template id="account-page">
     <section class="wrap account-section" id="register">
-      <div class="account-copy"><div class="eyebrow"><span class="live-dot"></span>NARRA ID</div><h1>Личный кабинет</h1><p>Войди в аккаунт Narra, чтобы изменить аватар или пароль.</p><a class="text-link" href="./">← На главную</a></div>
+      <div class="account-copy"><div class="eyebrow"><span class="live-dot"></span>NARRA ID</div><h2 id="account-title">Аккаунт Narra</h2><p>Войди в аккаунт Narra, чтобы изменить аватар или пароль.</p><a class="text-link" href="./">← На главную</a></div>
       <div class="account-card">
         <div class="auth-tabs" role="group" aria-label="Действие с аккаунтом"><button type="button" data-auth-tab="login" aria-pressed="true" class="active">Вход</button><button type="button" data-auth-tab="signup" aria-pressed="false">Регистрация</button></div>
         <p id="service-status" class="notice" role="status">Проверяем сервис регистрации…</p>
@@ -80,7 +79,6 @@
         <p class="privacy">Пароли обрабатывает Supabase Auth по HTTPS. Не используй пароль от Microsoft или Ely.by. <a href="./#privacy" target="_blank" rel="noopener">Подробнее ↗</a></p>
       </div>
     </section>
-    </template>
 
     <section class="section wrap faq-section" id="faq"><p class="eyebrow">КОРОТКО О ГЛАВНОМ</p><h2>Есть вопрос?</h2><details><summary>Нужна ли лицензия Minecraft?</summary><p>Для официальных серверов и лицензионной игры нужна собственная лицензия Minecraft Java Edition и вход Microsoft. Регистрация Narra её не предоставляет, но лаунчер поддерживает аккаунты Ely.by и офлайн-аккаунты.</p></details><details><summary>Как работают скины?</summary><p>В лаунчере есть вход Ely.by и предпросмотр скина. Выбор и загрузка доступны на Ely.by. Другим игрокам нужна поддержка Ely.by на клиенте или сервере.</p></details><details><summary>Зачем аккаунт Narra?</summary><p>Это аккаунт сайта и лаунчера. Он не заменяет игровой вход.</p></details><details id="privacy"><summary>Что происходит с моими данными?</summary><p>При регистрации электронная почта, никнейм и данные авторизации передаются в Supabase Auth. Не указывай личные данные в никнейме. Сайт не отправляет пароли в GitHub и не использует рекламную аналитику. Сессия сайта хранится только в памяти текущей страницы. Для удаления аккаунта пока требуется обращение к владельцу проекта через GitHub.</p></details></section>
   </main>

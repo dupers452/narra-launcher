@@ -4,24 +4,41 @@
   const params = new URLSearchParams(location.hash.slice(1));
   const callback = ['access_token', 'refresh_token', 'error'].some(key => params.has(key));
   const register = location.hash === '#register';
-  if (!callback && !register && !new URLSearchParams(location.search).has('account')) {
-    const handleHash = () => {
-      if (location.hash === '#register') location.replace('?account#register');
-      if (location.hash === '#privacy') $('privacy').open = true;
-    };
-    handleHash();
-    window.addEventListener('hashchange', handleHash);
-    return;
+  if (callback) history.replaceState(null, '', '?account');
+  const isCabinet = () => new URLSearchParams(location.search).has('account');
+  const homeTitle = document.title;
+  const cabinetLink = document.querySelector('nav a[href="?account"]');
+  const downloadLink = document.querySelector('nav a[href="#download"]');
+  function renderPage() {
+    const cabinet = isCabinet();
+    if (cabinet !== document.body.classList.contains('account-page') && !token && !busy) {
+      setMode(cabinet ? 'login' : 'signup');
+    }
+    document.body.classList.toggle('account-page', cabinet);
+    document.title = cabinet ? 'Личный кабинет — Narra' : homeTitle;
+    $('account-title').textContent = cabinet ? 'Личный кабинет' : 'Аккаунт Narra';
+    cabinetLink.href = cabinet ? './' : '?account';
+    cabinetLink.textContent = cabinet ? 'Главная' : 'Личный кабинет';
+    downloadLink.href = cabinet ? './#download' : '#download';
+    document.querySelectorAll('.brand').forEach(link => link.href = cabinet ? './' : '#home');
+    if (location.hash === '#privacy') $('privacy').open = true;
   }
-  if (callback || register) history.replaceState(null, '', '?account');
-  document.title = 'Личный кабинет — Narra';
-  document.querySelector('main').replaceChildren($('account-page').content);
-  document.querySelectorAll('.brand').forEach(link => link.href = './');
-  document.querySelector('nav a[href="#download"]').href = './#download';
-  const homeLink = document.querySelector('nav a[href="?account"]');
-  homeLink.href = './';
-  homeLink.textContent = 'Главная';
-  homeLink.parentNode.prepend(homeLink);
+  function navigate(url) {
+    history.pushState(null, '', url);
+    renderPage();
+    const section = location.hash && $(location.hash.slice(1));
+    if (section) section.scrollIntoView();
+    else window.scrollTo({ top: 0, behavior: 'instant' });
+  }
+  // Keep the session in memory while navigating between the two pages.
+  document.addEventListener('click', event => {
+    const link = event.target.closest('a');
+    if (!link || link.target || event.defaultPrevented || event.button || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    if (!['./', './#download', '?account'].includes(link.getAttribute('href'))) return;
+    event.preventDefault();
+    navigate(link.href);
+  });
+  window.addEventListener('popstate', renderPage);
   let config = null;
   let token = '';
   let mode = 'signup';
@@ -153,6 +170,7 @@
     if (!$('recovery-form').hidden) $('current-password').focus();
   };
   function showAccount(user) {
+    if (!isCabinet()) navigate('?account');
     accountId = user.id;
     intro.textContent = 'Здесь можно обновить аватар и пароль Narra. Для входа в лаунчер используй ту же почту и пароль.';
     $('auth-form').hidden = true;
@@ -279,6 +297,7 @@
       $('service-status').textContent = 'Регистрация ещё не запущена: владелец подключает сервис аккаунтов. Почта и пароль сейчас никуда не отправляются.';
     }
   }
-  setMode(register ? 'signup' : 'login');
+  renderPage();
+  setMode(register || !isCabinet() ? 'signup' : 'login');
   initAuth();
 })();
