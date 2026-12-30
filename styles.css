@@ -29,8 +29,9 @@ body:not(.account-page) #register:has(#account-panel:not([hidden])) { display: n
   .account-copy h2 { font-size: 34px; }
 }
 @media(max-width:390px) { .header nav a[href$="#download"] { display: none; } }
-body { isolation: isolate; background: #050707; }
+body { isolation: isolate; background: #030404; }
 .dot-field {
+  opacity: 0.65;
   position: fixed;
   inset: 0;
   z-index: -1;
