@@ -1,0 +1,68 @@
+name: Narra desktop release
+on:
+  push:
+    branches: [release-0.6.0]
+permissions:
+  contents: read
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-22.04, windows-2025]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Prepare application
+        run: |
+          npm ci --ignore-scripts --no-audit --no-fund
+          node -e "require('@electron/asar').extractAll('app.asar','desktop')"
+      - name: Package
+        working-directory: desktop
+        run: npx --no-install electron-builder --x64 --publish never
+      - name: Check Linux packages
+        if: runner.os == 'Linux'
+        working-directory: desktop/release
+        run: |
+          set -eu
+          mv ./*.AppImage Narra-Linux-0.6.0-x64.AppImage
+          mv ./*.deb Narra-Linux-0.6.0-amd64.deb
+          test "$(dpkg-deb -f *.deb Architecture)" = amd64
+          dpkg-deb -x *.deb deb-root
+          chmod +x *.AppImage
+          ./Narra-Linux-0.6.0-x64.AppImage --appimage-extract > /dev/null
+          cmp squashfs-root/resources/app.asar deb-root/opt/*/resources/app.asar
+          export NARRA_SHOT_DIR="$RUNNER_TEMP/shots"
+          export NARRA_DATA_DIR="$RUNNER_TEMP/test-profile"
+          timeout 150s xvfb-run -a ./squashfs-root/AppRun --disable-gpu
+          test -s "$NARRA_SHOT_DIR/home.png"
+          test -s "$NARRA_SHOT_DIR/settings.png" || test -s "$NARRA_SHOT_DIR/versions.png"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: packages-${{ runner.os }}
+          if-no-files-found: error
+          path: |
+            desktop/release/*.AppImage
+            desktop/release/*.deb
+            desktop/release/Narra-Setup-*.exe
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          merge-multiple: true
+      - name: Publish installers
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          sha256sum Narra-Setup-0.6.0.exe Narra-Linux-0.6.0-x64.AppImage Narra-Linux-0.6.0-amd64.deb > SHA256SUMS.txt
+          gh release create v0.6.0 --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title 'Narra 0.6.0 · Windows и Linux' --notes 'Windows x64: запустите установщик .exe. Linux x64: для Debian и Ubuntu выберите .deb или разрешите выполнение AppImage (может потребоваться FUSE 2). Для сохранения входа в Linux нужен GNOME Keyring или KWallet. Для входа Microsoft укажите свой Client ID в настройках.' *.exe *.AppImage *.deb SHA256SUMS.txt
