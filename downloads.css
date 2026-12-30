@@ -4,7 +4,7 @@
   max-width: 372px;
   gap: 10px;
 }
-#download .primary { grid-column: 1 / -1; }
+#download .primary, #download .portable { grid-column: 1 / -1; }
 #download svg { width: 16px; height: 16px; fill: currentColor; }
 #download .button { gap: 10px; padding: 13px 8px; }
 #download .button span { font-size: 16px; }
