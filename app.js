@@ -45,6 +45,7 @@
     }
     $('nickname-field').hidden = mode !== 'signup';
     $('nickname').required = mode === 'signup';
+    $('nickname').disabled = mode !== 'signup';
     $('password').autocomplete = mode === 'signup' ? 'new-password' : 'current-password';
     $('password').minLength = mode === 'signup' ? 12 : 1;
     $('password').value = '';
@@ -72,7 +73,7 @@
       const email = $('email').value.trim();
       const password = $('password').value;
       if (mode === 'signup') {
-        await request(`signup?redirect_to=${encodeURIComponent(`${location.origin}${location.pathname}#register`)}`, { email, password, data: { nickname: $('nickname').value.trim() } });
+        await request(`signup?redirect_to=${encodeURIComponent(`${location.origin}${location.pathname}`)}`, { email, password, data: { nickname: $('nickname').value.trim() } });
         $('password').value = '';
         message('Проверь почту: если регистрация доступна для этого адреса, придёт письмо с подтверждением. Затем войди на сайте или в лаунчере.');
       } else {
@@ -90,7 +91,7 @@
     if (!$('email').reportValidity()) return;
     busy = true; $('auth-fields').disabled = true;
     try {
-      await request(`recover?redirect_to=${encodeURIComponent(`${location.origin}${location.pathname}#register`)}`, { email: $('email').value.trim() });
+      await request(`recover?redirect_to=${encodeURIComponent(`${location.origin}${location.pathname}`)}`, { email: $('email').value.trim() });
       message('Если аккаунт с этой почтой существует, придёт письмо для восстановления пароля.');
     } catch (error) { message(errorText(error), true); }
     finally { busy = false; $('auth-fields').disabled = false; }
@@ -139,7 +140,13 @@
       $('service-status').textContent = 'Регистрация с подтверждением почты. После регистрации проверь письмо.';
       if (callbackError) { message('Ссылка недействительна или истекла. Попробуй войти или запроси восстановление пароля.', true); return; }
       if (callbackToken) {
-        const user = await request('user', undefined, callbackToken);
+        let user;
+        try { user = await request('user', undefined, callbackToken); }
+        catch {
+          message('Не удалось проверить ссылку. Запроси новое письмо или попробуй войти.', true);
+          $('register').scrollIntoView();
+          return;
+        }
         token = callbackToken;
         if (type === 'recovery') {
           $('auth-form').hidden = true; document.querySelector('.auth-tabs').hidden = true;
