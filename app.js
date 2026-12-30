@@ -161,16 +161,5 @@
       $('service-status').textContent = 'Регистрация ещё не запущена: владелец подключает сервис аккаунтов. Почта и пароль сейчас никуда не отправляются.';
     }
   }
-  async function initDownload() {
-    try {
-      const response = await fetch('https://api.github.com/repos/dupers452/narra-launcher/releases/latest', { signal: AbortSignal.timeout(10000) });
-      if (!response.ok) throw new Error('No release');
-      const release = await response.json();
-      const asset = (release.assets || []).find(a => /^Narra-Setup-[\d.]+\.exe$/.test(a.name) && a.browser_download_url.startsWith('https://github.com/dupers452/narra-launcher/releases/download/'));
-      if (!asset) throw new Error('No installer');
-      $('download-link').href = asset.browser_download_url;
-      $('download-link').textContent = 'Скачать для Windows ↓';
-    } catch { /* Keep the GitHub releases link. */ }
-  }
-  initAuth(); initDownload();
+  initAuth();
 })();

@@ -3,13 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="Narra — минималистичный лаунчер Minecraft Java Edition для Windows. Версии, Fabric, Forge, моды Modrinth и скины Ely.by.">
+  <meta name="description" content="Narra — лаунчер Minecraft Java Edition для Windows и Linux x64. Версии, Fabric, Forge, моды Modrinth и скины Ely.by.">
   <meta name="color-scheme" content="dark">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self' https://api.github.com https://*.supabase.co; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
   <meta name="referrer" content="no-referrer">
   <title>Narra — Minecraft Java Launcher</title>
   <link rel="icon" href="narra.ico" type="image/x-icon">
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="downloads.css">
   <script src="app.js" defer></script>
 </head>
 <body>
@@ -22,8 +23,12 @@
     <section class="hero wrap" id="home">
       <div class="hero-copy">
         <h1 class="eyebrow"><span class="live-dot"></span> MINECRAFT JAVA LAUNCHER</h1>
-        <div class="hero-actions" id="download"><a id="download-link" class="button primary" href="https://github.com/dupers452/narra-launcher/releases">Релизы на GitHub ↗</a></div>
-        <div class="hero-meta"><span>Windows 10 / 11</span><span>x64</span><span>Бесплатно</span></div>
+        <div id="download" aria-label="Скачать Narra" role="group">
+          <a class="button primary" href="https://github.com/dupers452/narra-launcher/releases/download/v0.6.0/Narra-Setup-0.6.0.exe"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 2h9v9H2zM13 2h9v9h-9zM2 13h9v9H2zM13 13h9v9h-9z"/></svg>Скачать для Windows <span>↓</span></a>
+          <a class="button secondary" href="https://github.com/dupers452/narra-launcher/releases/download/v0.6.0/Narra-Linux-0.6.0-x64.AppImage">Linux · AppImage <span>↓</span></a>
+          <a class="button secondary" href="https://github.com/dupers452/narra-launcher/releases/download/v0.6.0/Narra-Linux-0.6.0-amd64.deb">Linux · .deb <span>↓</span></a>
+        </div>
+        <div class="hero-meta"><a href="https://github.com/dupers452/narra-launcher/releases/tag/v0.6.0">Narra 0.6.0 ↗</a><span>x64</span><span>Бесплатно</span></div>
       </div>
       <div class="preview" role="img" aria-label="Интерфейс Narra: выбор аккаунта, версии и кнопка Играть">
         <div class="window-bar"><span class="mini-brand">Narra.</span><span class="window-controls" aria-hidden="true">— &nbsp; □ &nbsp; ×</span></div>

@@ -1,0 +1,19 @@
+#download {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  max-width: 372px;
+  gap: 10px;
+}
+#download .primary { grid-column: 1 / -1; }
+#download svg { width: 16px; height: 16px; fill: currentColor; }
+#download .button { gap: 10px; padding: 13px 8px; }
+#download .button span { font-size: 16px; }
+#download .secondary:hover { background: #282828; }
+.hero-meta { color: #999; }
+.hero-meta a:hover { color: white; }
+@media (max-width: 700px) {
+  #download { margin-inline: auto; }
+}
+@media (max-width: 355px) {
+  #download { grid-template-columns: 1fr; }
+}
