@@ -2,6 +2,8 @@
 
 Адрес после включения GitHub Pages: https://dupers452.github.io/narra-launcher/
 
+Исходники лаунчера: ветка [`launcher`](https://github.com/dupers452/narra-launcher/tree/launcher).
+
 ## Публикация
 
 В Settings → Pages выберите Source → GitHub Actions. Workflow `Deploy Narra website` публикует только публичные файлы сайта. Если автоматическое включение Pages запрещено правами GITHUB_TOKEN, включите его в интерфейсе и повторно запустите workflow.
