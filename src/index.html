@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; script-src 'self'; img-src 'self' data: https:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Narra</title>
+  <link rel="icon" href="../assets/icons/64x64.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M3.5 10.8 12 3.8l8.5 7v8.7a1.2 1.2 0 0 1-1.2 1.2h-4.6v-5.9H9.3v5.9H4.7a1.2 1.2 0 0 1-1.2-1.2z"/></symbol>
+    <symbol id="i-versions" viewBox="0 0 24 24"><path d="M12 3.2 3 7.8l9 4.6 9-4.6z"/><path d="M3 12.2l9 4.6 9-4.6"/><path d="M3 16.6l9 4.6 9-4.6"/></symbol>
+    <symbol id="i-library" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.6"/></symbol>
+    <symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.1"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1 1.55V21a2 2 0 1 1-4 0v-.09a1.7 1.7 0 0 0-1.1-1.55 1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.7 1.7 0 0 0 .34-1.87 1.7 1.7 0 0 0-1.55-1H3a2 2 0 1 1 0-4h.09a1.7 1.7 0 0 0 1.55-1.1 1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.7 1.7 0 0 0 1.87.34h.09a1.7 1.7 0 0 0 1-1.55V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1 1.55 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.7 1.7 0 0 0-.34 1.87v.09a1.7 1.7 0 0 0 1.55 1H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.51 1z"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.2v13.6l11-6.8z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11"/><path d="M7.5 10.5 12 15l4.5-4.5"/><path d="M4.5 19.5h15"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M4.5 12.5 9.5 17.5 19.5 6.5"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12"/><path d="M18 6 6 18"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16"/><path d="M9.5 7V4.5h5V7"/><path d="M6.5 7l.8 12.2a1.5 1.5 0 0 0 1.5 1.3h6.4a1.5 1.5 0 0 0 1.5-1.3L17.5 7"/><path d="M10 11v6"/><path d="M14 11v6"/></symbol>
+    <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7.2A1.7 1.7 0 0 1 4.7 5.5h4.6l2 2.2h8A1.7 1.7 0 0 1 21 9.4v8.4a1.7 1.7 0 0 1-1.7 1.7H4.7A1.7 1.7 0 0 1 3 17.8z"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 12a8 8 0 0 0-14.3-4.9L4 9"/><path d="M4 4.2V9h4.8"/><path d="M4 12a8 8 0 0 0 14.3 4.9L20 15"/><path d="M20 19.8V15h-4.8"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/></symbol>
+    <symbol id="i-logout" viewBox="0 0 24 24"><path d="M9 4.5H5.7A1.7 1.7 0 0 0 4 6.2v11.6a1.7 1.7 0 0 0 1.7 1.7H9"/><path d="M15.5 8l4 4-4 4"/><path d="M19.5 12H9"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3.5 2.8 19.5h18.4z"/><path d="M12 10v4.5"/><path d="M12 17.2v.3"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.8"/><path d="M12 11v5.5"/><path d="M12 7.6v.3"/></symbol>
+    <symbol id="i-box" viewBox="0 0 24 24"><path d="M12 3 4 7.5v9L12 21l8-4.5v-9z"/><path d="M4 7.5 12 12l8-4.5"/><path d="M12 12v9"/></symbol>
+    <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="M11 12l8.5-8.5"/><path d="M16 7l3 3"/><path d="M13.5 9.5l2.5 2.5"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="M9 5.5 15.5 12 9 18.5"/></symbol>
+    <symbol id="i-mods" viewBox="0 0 24 24"><path d="M9.5 4.5a2 2 0 1 1 4 0V6h3.2a1.3 1.3 0 0 1 1.3 1.3v3.2h1.5a2 2 0 1 1 0 4H18v3.2a1.3 1.3 0 0 1-1.3 1.3h-3.2v-1.5a2 2 0 1 0-4 0V19H6.3A1.3 1.3 0 0 1 5 17.7v-3.2h1.5a2 2 0 1 0 0-4H5V7.3A1.3 1.3 0 0 1 6.3 6h3.2z"/></symbol>
+  </defs>
+</svg>
+
+<div class="app">
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-mark" id="brand-mark"><img src="../assets/icons/128x128.png" alt="Narra"></div>
+      <div class="brand-copy">
+        <span class="brand-name">Narra</span>
+        <span class="brand-caption">Minecraft Launcher</span>
+      </div>
+    </div>
+
+    <nav class="nav" aria-label="Основная навигация">
+      <button class="nav-item active" type="button" data-page="home"><svg class="ico"><use href="#i-home"/></svg><span>Главная</span></button>
+      <button class="nav-item" type="button" data-page="versions"><svg class="ico"><use href="#i-versions"/></svg><span>Версии</span></button>
+      <button class="nav-item" type="button" data-page="mods"><svg class="ico"><use href="#i-mods"/></svg><span>Моды</span></button>
+      <button class="nav-item" type="button" data-page="settings"><svg class="ico"><use href="#i-settings"/></svg><span>Настройки</span></button>
+    </nav>
+
+    <div class="sidebar-spacer"></div>
+
+    <button class="account-chip" id="account-chip" type="button" title="Аккаунт">
+      <span class="avatar" id="account-avatar">?</span>
+      <span class="account-copy">
+        <strong id="account-name">Войти в аккаунт</strong>
+        <small id="account-sub">Microsoft или офлайн-ник</small>
+      </span>
+      <svg class="ico sm"><use href="#i-chevron"/></svg>
+    </button>
+    <div class="sidebar-footer"><span>Narra <b id="side-version">…</b></span><span class="side-note">Ely.by</span></div>
+  </aside>
+
+  <main class="main">
+    <!-- ================= ГЛАВНАЯ ================= -->
+    <section class="page active" id="page-home" aria-label="Главная">
+      <div class="play-block">
+        <button class="home-account" id="home-account" type="button" title="Открыть настройки аккаунта"><svg class="ico sm"><use href="#i-user"/></svg><span id="home-account-name">Войти в аккаунт</span><span aria-hidden="true">⌄</span></button>
+        <select id="home-version" aria-label="Версия Minecraft"><option value="">Версия не выбрана</option></select>
+        <label class="home-option"><input id="home-delay" type="checkbox">Отложенный запуск <span class="muted">(10 с)</span></label>
+        <label class="home-option"><input id="home-repair" type="checkbox" title="Проверить и восстановить файлы клиента без удаления миров и модов">Обновить клиент</label>
+        <div class="home-launch-actions">
+          <button class="btn-play" id="play-btn" type="button">
+            <span id="play-label">Играть</span>
+          </button>
+          <button class="btn ghost icon-only" id="restart-btn" type="button" title="Перезагрузить лаунчер" aria-label="Перезагрузить лаунчер"><svg class="ico"><use href="#i-refresh"/></svg></button>
+        </div>
+        <div class="play-version" id="play-version" hidden>
+          <span class="play-version-label">Версия</span>
+          <strong id="play-version-name">не выбрана</strong>
+          <small id="play-version-sub">Установите Minecraft в разделе «Версии»</small>
+        </div>
+      </div>
+
+      <div class="play-status" id="play-status" hidden>
+        <div class="progress"><div class="progress-bar" id="play-progress-bar"></div></div>
+        <span class="play-status-text" id="play-status-text"></span>
+      </div>
+
+      <div class="launch-error card" id="launch-error" hidden>
+        <div class="launch-error-head">
+          <svg class="ico"><use href="#i-alert"/></svg>
+          <strong id="launch-error-title">Игра не запустилась</strong>
+          <button class="btn ghost small" id="launch-error-close" type="button">Скрыть</button>
+        </div>
+        <p id="launch-error-message"></p>
+        <pre id="launch-error-tail" hidden></pre>
+      </div>
+    </section>
+
+    <!-- ================= ВЕРСИИ ================= -->
+    <section class="page" id="page-versions" aria-label="Версии">
+      <div class="toolbar">
+        <div class="tabs" id="version-tabs" role="tablist" aria-label="Тип версий">
+          <button class="tab active" type="button" data-filter="release">Релизы</button>
+          <button class="tab" type="button" data-filter="snapshot">Снапшоты</button>
+          <button class="tab" type="button" data-filter="old">Старые</button>
+          <button class="tab" type="button" data-filter="all">Все</button>
+          <button class="tab" type="button" data-filter="modded">Fabric / Forge</button>
+        </div>
+        <div class="toolbar-right">
+          <label class="search">
+            <svg class="ico sm"><use href="#i-search"/></svg>
+            <input id="version-search" type="search" placeholder="Поиск версии" autocomplete="off" spellcheck="false">
+          </label>
+          <button class="btn ghost icon-only" id="manifest-refresh" type="button" title="Обновить каталог" aria-label="Обновить каталог">
+            <svg class="ico"><use href="#i-refresh"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="card version-card">
+        <div id="version-list" class="version-list"></div>
+        <div class="version-foot" id="version-foot"></div>
+      </div>
+
+      <div class="card modded-card" id="modded-panel" hidden>
+        <div class="modded-head">
+          <h2>Fabric и Forge</h2>
+        </div>
+        <div class="modded-grid">
+          <label class="field">
+            <span>Версия Minecraft</span>
+            <select id="modded-mc"></select>
+          </label>
+          <div class="field">
+            <span>Загрузчик</span>
+            <div class="seg" id="modded-loader" role="tablist" aria-label="Загрузчик модов">
+              <button class="seg-btn active" type="button" data-loader="fabric">Fabric</button>
+              <button class="seg-btn" type="button" data-loader="forge">Forge</button>
+            </div>
+          </div>
+          <label class="field">
+            <span>Версия загрузчика</span>
+            <select id="modded-loader-version"></select>
+          </label>
+        </div>
+        <p class="hint error" id="modded-error" hidden></p>
+        <div class="modded-actions">
+          <button class="btn primary" id="btn-modded-install" type="button"><svg class="ico sm"><use href="#i-download"/></svg><span id="btn-modded-label">Установить</span></button>
+          <button class="btn ghost" id="btn-modded-cancel" type="button" hidden>Отмена</button>
+        </div>
+        <div class="modded-progress" id="modded-progress" hidden>
+          <div class="progress"><div class="progress-bar" id="modded-progress-bar"></div></div>
+          <span id="modded-progress-text"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= МОДЫ ================= -->
+    <section class="page" id="page-mods" aria-label="Моды">
+      <div class="toolbar mods-toolbar">
+        <label class="search mods-search">
+          <svg class="ico sm"><use href="#i-search"/></svg>
+          <input id="mods-search" type="search" placeholder="Поиск модов на Modrinth" autocomplete="off" spellcheck="false">
+        </label>
+        <div class="mods-filters">
+          <label class="mods-filter"><span>Загрузчик</span>
+            <select id="mods-loader"><option value="fabric">Fabric</option><option value="forge">Forge</option></select>
+          </label>
+          <label class="mods-filter"><span>Minecraft</span><select id="mods-mc"></select></label>
+          <label class="mods-filter"><span>Сортировка</span>
+            <select id="mods-sort">
+              <option value="relevance">Релевантность</option>
+              <option value="downloads">Скачивания</option>
+              <option value="follows">Подписки</option>
+              <option value="newest">Новые</option>
+              <option value="updated">Обновлённые</option>
+            </select>
+          </label>
+          <button class="btn ghost icon-only" id="mods-refresh" type="button" title="Обновить список" aria-label="Обновить список"><svg class="ico"><use href="#i-refresh"/></svg></button>
+        </div>
+      </div>
+
+      <div class="mods-layout">
+        <div class="card mods-results-card">
+          <nav class="mods-pagination" id="mods-pagination" aria-label="Страницы каталога модов" hidden></nav>
+          <div id="mods-results" class="mods-results"></div>
+          <div class="version-foot" id="mods-foot"></div>
+        </div>
+
+        <aside class="card mods-installed-card">
+          <div class="mods-installed-head"><h2>Установленные моды</h2><span class="chip" id="mods-count">0</span></div>
+          <p class="hint mods-installed-hint">Моды ставятся в папку <code>mods</code>. Перед запуском Fabric или Forge лаунчер сам убирает в <code>mods-disabled</code> jar другого загрузчика, чтобы игра не падала, и возвращает их при следующем запуске. Ненужные моды можно удалить здесь же.</p>
+          <div id="mods-installed" class="mods-installed-list"></div>
+          <div class="mods-installed-foot">
+            <button class="btn ghost small" id="mods-open-folder" type="button"><svg class="ico sm"><use href="#i-folder"/></svg>Открыть папку mods</button>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ================= НАСТРОЙКИ ================= -->
+    <section class="page" id="page-settings" aria-label="Настройки">
+      <div class="settings-stack">
+        <section class="card set-card">
+          <div class="set-head"><h2>Обновления Narra</h2><button class="btn ghost small" id="update-btn" type="button">Проверить</button></div>
+          <p class="hint" id="update-status" role="status">Автоматическая проверка при запуске через GitHub.</p>
+        </section>
+        <section class="card set-card" id="narra-account-card">
+          <div class="set-head"><h2>Аккаунт Narra</h2><button class="btn ghost small" id="narra-site" type="button">Сайт Narra ↗</button></div>
+          <p class="hint">Регистрация на сайте Narra. Этот аккаунт не заменяет Microsoft или Ely.by и не меняет игровой профиль.</p>
+          <form id="narra-login-form" class="ely-form">
+            <label class="field"><span>Электронная почта</span><input id="narra-email" type="email" maxlength="254" autocomplete="email" required></label>
+            <label class="field"><span>Пароль Narra</span><input id="narra-password" type="password" maxlength="1024" autocomplete="current-password" required></label>
+            <div class="row-btns"><button class="btn primary small" id="narra-login" type="submit">Войти в Narra</button><button class="btn ghost small" id="narra-register" type="button">Регистрация на сайте ↗</button></div>
+          </form>
+          <div id="narra-signed-in" hidden><strong id="narra-name"></strong><p class="hint" id="narra-user-email"></p><button class="btn ghost small" id="narra-logout" type="button">Выйти из Narra</button></div>
+          <p class="hint" id="narra-account-status" aria-live="polite">Для регистрации нужна подтверждённая почта. Сервис аккаунтов подключается владельцем сайта.</p>
+        </section>
+        <section class="card set-card">
+          <div class="set-head"><h2>Память</h2><span class="set-total" id="set-total"></span></div>
+          <div class="set-row">
+            <div class="set-copy"><strong>Минимум</strong><p>Начальный размер кучи Java (<code>-Xms</code>).</p></div>
+            <div class="range-wrap"><input type="range" id="set-min" min="256" max="16384" step="256" aria-label="Минимум памяти"><output id="set-min-out">512 МБ</output></div>
+          </div>
+          <div class="set-row">
+            <div class="set-copy"><strong>Максимум</strong><p>Сколько памяти доступно игре (<code>-Xmx</code>).</p></div>
+            <div class="range-wrap"><input type="range" id="set-max" min="512" max="65536" step="256" aria-label="Максимум памяти"><output id="set-max-out">2048 МБ</output></div>
+          </div>
+        </section>
+
+        <section class="card set-card">
+          <div class="set-head"><h2>Папка игры</h2></div>
+          <div class="path-row">
+            <code id="set-gamedir" class="path"></code>
+            <div class="row-btns">
+              <button class="btn ghost small" id="btn-open-folder" type="button"><svg class="ico sm"><use href="#i-folder"/></svg>Открыть</button>
+              <button class="btn small" id="btn-folder" type="button">Изменить…</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="card set-card">
+          <div class="set-head"><h2>Запуск</h2></div>
+          <div class="set-row">
+            <div class="set-copy"><strong>Разрешение окна</strong><p>Ширина и высота окна игры. <code>0 × 0</code> — размер по умолчанию.</p></div>
+            <div class="res-wrap">
+              <input type="number" id="set-width" min="0" max="7680" step="1" inputmode="numeric" aria-label="Ширина окна">
+              <span>×</span>
+              <input type="number" id="set-height" min="0" max="4320" step="1" inputmode="numeric" aria-label="Высота окна">
+            </div>
+          </div>
+          <div class="set-row">
+            <div class="set-copy"><strong>Полноэкранный режим</strong><p>Запускать игру сразу в полноэкранном режиме (<code>--fullscreen</code>).</p></div>
+            <label class="switch"><input type="checkbox" id="set-fullscreen"><span></span></label>
+          </div>
+        </section>
+
+        <section class="card set-card" id="account-card">
+          <div class="set-head"><h2>Игровой аккаунт</h2></div>
+
+          <div id="acc-signed-in" class="account-panel" hidden>
+            <div class="account-big">
+              <span class="avatar lg" id="acc-avatar">N</span>
+              <div>
+                <strong id="acc-name"></strong>
+                <p id="acc-uuid" class="path-inline"></p>
+              </div>
+              <span class="chip chip-green" id="acc-owned"></span>
+            </div>
+            <p class="hint" id="acc-mode-note" hidden></p>
+            <div class="row-btns">
+              <button class="btn ghost small" id="btn-logout" type="button"><svg class="ico sm"><use href="#i-logout"/></svg>Выйти из аккаунта</button>
+            </div>
+            <div id="ely-skins" class="ely-skins" hidden>
+              <canvas id="ely-preview" width="128" height="256" aria-label="Предпросмотр скина Ely.by"></canvas>
+              <div class="ely-skins-actions">
+                <strong>Скин Ely.by</strong>
+                <div class="row-btns">
+                  <button class="btn primary small" id="ely-catalog" type="button">Выбрать скин</button>
+                  <button class="btn ghost small" id="ely-upload" type="button">Загрузить PNG</button>
+                  <button class="btn ghost small" id="ely-refresh" type="button">Обновить</button>
+                </div>
+                <p class="hint" id="ely-skin-status">Выберите скин на Ely.by и нажмите «Обновить».</p>
+                <p class="hint">Скины работают при входе через Ely.by. Другим игрокам нужна поддержка Ely.by на клиенте или сервере. После смены скина перезапустите игру.</p>
+              </div>
+            </div>
+          </div>
+
+          <div id="acc-signed-out">
+            <form id="ely-form" class="ely-form">
+              <strong>Вход Ely.by · скины</strong>
+              <label class="field"><span>Логин или E-mail</span><input id="ely-username" type="text" autocomplete="username" maxlength="254" required></label>
+              <label class="field"><span>Пароль</span><input id="ely-password" type="password" autocomplete="current-password" maxlength="1024" required></label>
+              <label class="field"><span>Код 2FA (если включён)</span><input id="ely-totp" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}"></label>
+              <div class="row-btns"><button class="btn primary" id="btn-ely-login" type="submit">Войти через Ely.by</button><button class="btn ghost" id="btn-ely-register" type="button">Регистрация</button></div>
+              <p class="hint error" id="ely-error" hidden></p>
+            </form>
+            <div class="acc-divider"><span>или</span></div>
+            <label class="field">
+              <span>Client ID приложения Microsoft Azure</span>
+              <input id="ms-client-id" type="text" spellcheck="false" autocomplete="off" placeholder="00000000-0000-0000-0000-000000000000">
+            </label>
+            <div class="row-btns">
+              <button class="btn primary" id="btn-login" type="button"><svg class="ico sm"><use href="#i-key"/></svg><span id="btn-login-label">Войти через Microsoft</span></button>
+              <button class="btn ghost" id="btn-login-cancel" type="button" hidden>Отмена</button>
+            </div>
+            <p class="hint" id="auth-status" hidden></p>
+            <p class="hint error" id="auth-error" hidden></p>
+
+            <div class="acc-divider"><span>или</span></div>
+
+            <div class="offline-block" id="offline-block">
+              <strong>Офлайн-вход по нику</strong>
+              <div class="offline-row">
+                <input id="offline-nick" type="text" maxlength="16" spellcheck="false" autocomplete="off" placeholder="Nickname" aria-label="Никнейм для офлайн-входа">
+                <button class="btn primary" id="btn-offline-login" type="button"><svg class="ico sm"><use href="#i-user"/></svg>Войти офлайн</button>
+              </div>
+              <p class="hint error" id="offline-error" hidden></p>
+            </div>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <footer class="main-foot">
+      <span>Narra <b id="foot-version">…</b></span>
+      <span>Minecraft Java Edition · Microsoft и офлайн-вход · Fabric, Forge и моды Modrinth</span>
+    </footer>
+  </main>
+</div>
+
+<div class="toasts" id="toasts" aria-live="polite"></div>
+<script src="renderer.js"></script>
+</body>
+</html>

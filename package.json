@@ -1,0 +1,84 @@
+{
+  "name": "narra-launcher",
+  "version": "0.7.0",
+  "description": "Narra — минималистичный лаунчер Minecraft Java Edition: вход Microsoft и офлайн по нику, установка Fabric и Forge, моды из Modrinth",
+  "main": "src/main.js",
+  "author": "Narra",
+  "homepage": "https://dupers452.github.io/narra-launcher/",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "pack": "electron-builder --dir",
+    "dist": "electron-builder --win",
+    "dist:win": "electron-builder --win --publish never",
+    "dist:portable": "electron-builder --win zip --x64 --publish never -c.extraMetadata.narraPortable=yes -c.win.artifactName=Narra-Portable-${version}-x64.zip -c.directories.output=release/portable",
+    "dist:linux": "electron-builder --linux"
+  },
+  "devDependencies": {
+    "electron": "^35.7.5",
+    "electron-builder": "^26.0.0"
+  },
+  "build": {
+    "appId": "com.narra.launcher",
+    "productName": "Narra",
+    "publish": { "provider": "github", "owner": "dupers452", "repo": "narra-launcher" },
+    "copyright": "Copyright © 2026 Narra",
+    "directories": {
+      "output": "release",
+      "buildResources": "assets"
+    },
+    "files": [
+      "src/**/*",
+      "assets/narra.ico",
+      "assets/narra-fox-icon.png",
+      "assets/icons/**/*",
+      "package.json"
+    ],
+    "asar": true,
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "assets/narra.ico",
+      "artifactName": "Narra-Setup-${version}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Narra",
+      "uninstallDisplayName": "Narra ${version}"
+    },
+    "appImage": { "artifactName": "Narra-${version}-x64.AppImage" },
+    "deb": { "publish": null },
+    "linux": {
+      "target": [
+        { "target": "AppImage", "arch": ["x64"] },
+        "deb"
+      ],
+      "category": "Game",
+      "icon": "assets/icons",
+      "artifactName": "Narra-${version}-${arch}.${ext}",
+      "synopsis": "Minecraft Java Edition launcher",
+      "description": "Narra — минималистичный лаунчер Minecraft Java Edition: официальный вход Microsoft, установка версий Mojang, запуск игры и настройка Java и памяти.",
+      "maintainer": "Narra <noreply@narra.local>",
+      "desktop": {
+        "entry": {
+          "Name": "Narra",
+          "Comment": "Minecraft Java Edition launcher",
+          "Categories": "Game;ActionGame;"
+        }
+      }
+    }
+  },
+  "dependencies": {
+    "electron-updater": "6.8.11"
+  }
+}
